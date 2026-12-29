@@ -1,0 +1,189 @@
+<meta charset="utf-8"><title>Arab Seru — Taman Kata</title>
+<meta name="claude:search" content="Game 3D belajar bahasa Arab di browser. Jalan-jalan di taman pastel, kumpulkan kata, jawab kuis, dan bercakap dalam bahasa Arab. Arabic vocabulary adventure game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fffdf8;--ink:#2f3a4a;--acc:#ff8a65}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--card:#222a38;--ink:#f3f1ea;color-scheme:dark}}
+:root[data-theme=dark]{--card:#222a38;--ink:#f3f1ea}
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#cfe8ff;font:600 15px Nunito,sans-serif;color:var(--ink);touch-action:none}
+canvas{display:block}
+.p{position:fixed;background:var(--card);border-radius:99px;box-shadow:0 6px 20px #1d2b4a26;border:0;color:var(--ink);font:800 15px Nunito,sans-serif}
+#top{top:calc(12px + env(safe-area-inset-top,0px));left:14px;padding:10px 16px;max-width:calc(100% - 260px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#book{top:calc(12px + env(safe-area-inset-top,0px));right:14px;padding:10px 16px}
+#joy{left:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:120px;height:120px;background:#ffffff55}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 3px 10px #0003}
+#act{right:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));padding:18px 26px;background:var(--acc);color:#fff;display:none}
+.r{bottom:calc(18px + env(safe-area-inset-bottom,0px));width:62px;height:62px;font-size:26px}#jump{right:18px}#run{right:90px}#bag,#full{top:calc(12px + env(safe-area-inset-top,0px));width:44px;height:42px;font-size:20px}#bag{right:132px}#full{right:184px}
+#veil{position:fixed;inset:0;display:none;place-items:center;background:#1b243855;padding:16px}
+#card{background:var(--card);border-radius:24px;padding:18px;width:min(430px,100%);max-height:100%;overflow:auto;text-align:center}
+.p{touch-action:none}
+.ar{font:700 30px/1.7 Amiri,serif;direction:rtl}
+#card button{display:block;width:100%;margin-top:8px;padding:10px;border-radius:14px;border:2px solid #8884;background:none;color:var(--ink);font:800 16px Nunito,sans-serif}
+#card button,.p:not(#knob){-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);-webkit-tap-highlight-color:transparent;transition:transform .09s,filter .09s,opacity .2s}
+.p{background:#ffffff66;border:1px solid #ffffffb0;box-shadow:inset 0 1px 1px #fff9,0 8px 24px #1d2b4a2e;color:#1f2a3d}
+#card{background:#ffffff99;border:1px solid #ffffffb0;box-shadow:inset 0 1px 1px #fff,0 20px 50px #1d2b4a40;-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);color:#1f2a3d}
+#card button{background:#ffffff80;border:1px solid #fff;box-shadow:0 3px 10px #1d2b4a1f;color:#1f2a3d}
+#veil{background:#1b243826}#act{background:#ff8a65cc;color:#fff}#run.on{background:#ffd166dd}
+button.tekan,button:active{transform:scale(.9);filter:brightness(.88)}#top.p:active{transform:translateX(0)}
+#card button.tekan,#card button:active{transform:scale(.96)}
+#card button:disabled{opacity:.4;transform:none}
+</style>
+<div class="p" id="top"></div><button class="p" id="book">📖 Kamus</button><div class="p" id="joy"><div id="knob"></div></div><button class="p" id="act"></button><button class="p r" id="jump" aria-label="Lompat">⤴️</button><button class="p r" id="run" aria-label="Lari">🏃</button><button class="p" id="bag" aria-label="Tas">🎒</button><button class="p" id="full" aria-label="Layar penuh">⛶</button><div id="veil"><div id="card"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const Z=[{"n": "Halaman Rumah", "g": "#5da845", "w": [["بَيْت", "bait", "rumah", "🏠"], ["بَاب", "baab", "pintu", "🚪"], ["نَافِذَة", "naafidzah", "jendela", "🪟"], ["كُرْسِيّ", "kursiy", "kursi", "🪑"], ["مِفْتَاح", "miftaah", "kunci", "🔑"], ["دَرَّاجَة", "darraajah", "sepeda", "🚲"], ["كُرَة", "kurah", "bola", "⚽"], ["سَرِير", "sariir", "ranjang", "🛏️"], ["مِصْبَاح", "mishbaah", "lampu", "💡"], ["هَاتِف", "haatif", "telepon", "📱"], ["سَيَّارَة", "sayyaarah", "mobil", "🚗"], ["مِكْنَسَة", "miknasah", "sapu", "🧹"], ["دَلْو", "dalw", "ember", "🪣"], ["صَابُون", "shaabuun", "sabun", "🧼"], ["مِرْآة", "mir'aah", "cermin", "🪞"]]}, {"n": "Taman", "g": "#67b85a", "w": [["زَهْرَة", "zahrah", "bunga", "🌷"], ["شَجَرَة", "syajarah", "pohon", "🌳"], ["وَرَقَة", "waraqah", "daun", "🍃"], ["فَرَاشَة", "faraasyah", "kupu-kupu", "🦋"], ["نَحْلَة", "nahlah", "lebah", "🐝"], ["نَمْلَة", "namlah", "semut", "🐜"], ["عُصْفُور", "'ushfuur", "burung pipit", "🐦"], ["سِنْجَاب", "sinjaab", "tupai", "🐿️"], ["أَرْنَب", "arnab", "kelinci", "🐇"], ["ضِفْدَع", "dhifda'", "katak", "🐸"], ["شَمْس", "syams", "matahari", "☀️"], ["سَحَاب", "sahaab", "awan", "☁️"], ["حَجَر", "hajar", "batu", "🪨"], ["عُشْب", "'usyb", "rumput", "🌿"], ["مِظَلَّة", "mizhallah", "payung", "☂️"]]}, {"n": "Peternakan", "g": "#8cbf4f", "w": [["بَقَرَة", "baqarah", "sapi", "🐄"], ["خَرُوف", "kharuuf", "domba", "🐑"], ["مَاعِز", "maa'iz", "kambing", "🐐"], ["حِصَان", "hishaan", "kuda", "🐎"], ["حِمَار", "himaar", "keledai", "🫏"], ["جَمَل", "jamal", "unta", "🐪"], ["دَجَاجَة", "dajaajah", "ayam betina", "🐔"], ["دِيك", "diik", "ayam jantan", "🐓"], ["بَطَّة", "baththah", "bebek", "🦆"], ["قِطّ", "qiththh", "kucing", "🐈"], ["كَلْب", "kalb", "anjing", "🐕"], ["فَأْر", "fa'r", "tikus", "🐁"], ["بَيْض", "baidh", "telur", "🥚"], ["حَلِيب", "haliib", "susu", "🥛"], ["قَمْح", "qamh", "gandum", "🌾"]]}, {"n": "Pasar", "g": "#b89a68", "w": [["تُفَّاح", "tuffaah", "apel", "🍎"], ["مَوْز", "mauz", "pisang", "🍌"], ["عِنَب", "'inab", "anggur", "🍇"], ["بُرْتُقَال", "burtuqaal", "jeruk", "🍊"], ["بَطِّيخ", "biththiikh", "semangka", "🍉"], ["لَيْمُون", "laimuun", "lemon", "🍋"], ["تَمْر", "tamr", "kurma", "🌴"], ["جَزَر", "jazar", "wortel", "🥕"], ["بَصَل", "bashal", "bawang merah", "🧅"], ["ثُوم", "tsuum", "bawang putih", "🧄"], ["خِيَار", "khiyaar", "mentimun", "🥒"], ["طَمَاطِم", "thamaathim", "tomat", "🍅"], ["نُقُود", "nuquud", "uang", "💰"], ["مِيزَان", "miizaan", "timbangan", "⚖️"], ["سَلَّة", "sallah", "keranjang", "🧺"]]}, {"n": "Sekolah", "g": "#9bb86a", "w": [["مَدْرَسَة", "madrasah", "sekolah", "🏫"], ["كِتَاب", "kitaab", "buku", "📕"], ["قَلَم", "qalam", "pena", "🖊️"], ["دَفْتَر", "daftar", "buku tulis", "📓"], ["مِسْطَرَة", "mistharah", "penggaris", "📏"], ["مِقَصّ", "miqashsh", "gunting", "✂️"], ["حَقِيبَة", "haqiibah", "tas", "🎒"], ["سَبُّورَة", "sabbuurah", "papan tulis", "🟩"], ["سَاعَة", "saa'ah", "jam", "⏰"], ["حَاسُوب", "haasuub", "komputer", "💻"], ["خَرِيطَة", "khariithah", "peta", "🗺️"], ["رِسَالَة", "risaalah", "surat", "✉️"], ["جَرَس", "jaras", "lonceng", "🔔"], ["مُعَلِّم", "mu'allim", "guru", "🧑‍🏫"], ["طَالِب", "thaalib", "murid", "🧑‍🎓"]]}, {"n": "Ruang Makan", "g": "#c9a878", "w": [["خُبْز", "khubz", "roti", "🍞"], ["أَرُزّ", "aruzz", "nasi", "🍚"], ["لَحْم", "lahm", "daging", "🥩"], ["سَمَك", "samak", "ikan", "🐟"], ["مِلْح", "milh", "garam", "🧂"], ["عَسَل", "'asal", "madu", "🍯"], ["مَاء", "maa'", "air", "💧"], ["شَاي", "syaay", "teh", "🍵"], ["قَهْوَة", "qahwah", "kopi", "☕"], ["عَصِير", "'ashiir", "jus", "🧃"], ["طَبَق", "thabaq", "piring", "🍽️"], ["مِلْعَقَة", "mil'aqah", "sendok", "🥄"], ["سِكِّين", "sikkiin", "pisau", "🔪"], ["كُوب", "kuub", "gelas", "🥤"], ["قِدْر", "qidr", "panci", "🍲"]]}, {"n": "Pantai", "g": "#e8cf87", "w": [["بَحْر", "bahr", "laut", "🌊"], ["سَفِينَة", "safiinah", "kapal", "🚢"], ["قَارِب", "qaarib", "perahu", "⛵"], ["سَرَطَان", "sarathaan", "kepiting", "🦀"], ["أُخْطُبُوط", "ukhthubuuth", "gurita", "🐙"], ["حُوت", "huut", "paus", "🐋"], ["دُلْفِين", "dulfiin", "lumba-lumba", "🐬"], ["سُلَحْفَاة", "sulahfaah", "penyu", "🐢"], ["صَدَفَة", "shadafah", "kerang", "🐚"], ["رَمْل", "raml", "pasir", "⏳"], ["جَزِيرَة", "jaziirah", "pulau", "🏝️"], ["شَبَكَة", "syabakah", "jaring", "🕸️"], ["مِرْسَاة", "mirsaah", "jangkar", "⚓"], ["نَظَّارَة", "nazhzhaarah", "kacamata", "👓"], ["قُبَّعَة", "qubba'ah", "topi", "🧢"]]}, {"n": "Perkemahan", "g": "#3f7d4a", "w": [["خَيْمَة", "khaimah", "tenda", "⛺"], ["نَار", "naar", "api", "🔥"], ["حَطَب", "hathab", "kayu bakar", "🪵"], ["جَبَل", "jabal", "gunung", "⛰️"], ["نَهْر", "nahr", "sungai", "🏞️"], ["قَمَر", "qamar", "bulan", "🌙"], ["نَجْم", "najm", "bintang", "⭐"], ["مَطَر", "mathar", "hujan", "🌧️"], ["رِيح", "riih", "angin", "🌬️"], ["بَرْق", "barq", "kilat", "⚡"], ["ذِئْب", "dzi'b", "serigala", "🐺"], ["دُبّ", "dubb", "beruang", "🐻"], ["بُومَة", "buumah", "burung hantu", "🦉"], ["حَبْل", "habl", "tali", "🪢"], ["فَأْس", "fa's", "kapak", "🪓"]]}],$=i=>document.getElementById(i),D=56;
+let got=[];try{got=JSON.parse(localStorage.taman||'[]')}catch(e){}
+const save=()=>{try{localStorage.taman=JSON.stringify(got)}catch(e){}};
+// suara
+let AC,busy=true;
+addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;b.classList.add('tekan');const off=()=>setTimeout(()=>b.classList.remove('tekan'),110);['pointerup','pointercancel'].forEach(n=>addEventListener(n,off,{once:true}))},true);
+function note(f,d,v,at=0){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(d*.3,.9));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
+let NB,water;
+function hiss(d,v,f,at=0,q=1){if(!AC)return;const o=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime+at;o.buffer=NB;o.loop=true;b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.2);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(b).connect(g).connect(AC.destination);o.start(t,Math.random());o.stop(t+d)}
+const flap=()=>{for(let i=0;i<7;i++)hiss(.07,.22-i*.02,900+Math.random()*500,i*.085,.8)};
+function ambience(){NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+const loop=(type,f,v)=>{const o=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();o.buffer=NB;o.loop=true;b.type=type;b.frequency.value=f;g.gain.value=v;o.connect(b).connect(g).connect(AC.destination);o.start();return{g,b}};
+const wind=loop('lowpass',320,.05),l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.08;lg.gain.value=160;l.connect(lg).connect(wind.b.frequency);l.start();water=loop('highpass',1800,0);
+setInterval(()=>{if(!document.hidden&&Math.random()<.5)[1047,1319,1568,1760].sort(()=>Math.random()-.5).forEach((f,i)=>note(f,2.2,.012,i*.22))},6000)}
+function music(){const C=[[196,246.9,293.7],[174.6,220,261.6],[164.8,196,246.9],[146.8,220,293.7]];let n=0;const step=()=>{if(!document.hidden){C[n%4].forEach(f=>note(f,5,.035));[0,1.3,2.6].forEach(a=>note(C[n%4][Math.random()*3|0]*2,1.6,.03,a));n++}};step();setInterval(step,4200)}
+let U_;const say=(t,done)=>{let fin=false,tm;const end=()=>{if(fin)return;fin=true;clearTimeout(tm);done&&setTimeout(done,350)};const S=window.speechSynthesis;tm=setTimeout(end,1500+t.length*160);if(!S)return;S.cancel();const u=U_=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;u.onend=u.onerror=end;S.speak(u)};
+const meow=(f,v)=>{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter(),t=AC.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.7,t+.18);o.frequency.exponentialRampToValueAtTime(f*.85,t+.6);l.type='bandpass';l.frequency.value=f*2.2;l.Q.value=2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+.65);o.connect(l).connect(g).connect(AC.destination);o.start();o.stop(t+.7)};
+const good=()=>[523,659,784].forEach((f,i)=>note(f,.5,.12,i*.09)),bad=()=>note(180,.4,.12);
+// kartu
+function card(html,btns=[]){busy=true;const c=$('card');c.innerHTML=html;btns.forEach(([t,f])=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;c.append(b)});$('veil').style.display='grid'}
+const close=()=>{$('veil').style.display='none';busy=false};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+// dunia
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color('#cfe8ff');S.fog=new THREE.Fog('#cfe8ff',45,120);
+const cam=new THREE.PerspectiveCamera(42,1,.1,200);
+const size=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+S.add(new THREE.HemisphereLight('#ffffff','#9bbf8a',.75));
+const sun=new THREE.DirectionalLight('#fff0d4',.75);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=4;Object.assign(sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18});S.add(sun,sun.target);
+const MT={},mat=c=>MT[c]||(MT[c]=new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.85}));
+const ball=new THREE.SphereGeometry(1,24,18),cyl=new THREE.CylinderGeometry(.8,1,1,20),cube=new THREE.BoxGeometry(1,1,1),cone=new THREE.ConeGeometry(1,1,24);
+function mk(g,c,x,y,z,sx,sy,sz,par=S){const m=new THREE.Mesh(g,mat(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=m.receiveShadow=true;par.add(m);return m}
+const crowns=[];
+// langit, angin, daun, bunga
+const canvasTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
+let seed=7;const rnd=(a=0,b=1)=>{seed=seed*16807%2147483647;return a+(b-a)*seed/2147483647};
+S.background=canvasTex(1024,512,g=>{const l=g.createLinearGradient(0,0,0,512);l.addColorStop(0,'#2f8fe0');l.addColorStop(.6,'#8fd0f7');l.addColorStop(1,'#e8f7ff');g.fillStyle=l;g.fillRect(0,0,1024,512);const sn=g.createRadialGradient(150,40,0,150,40,260);sn.addColorStop(0,'#fff6c8');sn.addColorStop(1,'#fff6c800');g.fillStyle=sn;g.fillRect(0,0,512,360);
+[[260,90],[640,60],[840,170],[430,190],[80,220]].forEach(([x,y])=>{for(let i=0;i<60;i++){g.fillStyle=`rgba(255,255,255,${rnd(.04,.16)})`;g.beginPath();g.ellipse(x+rnd(-90,90),y+rnd(-14,16)+rnd(-6,6),rnd(14,46),rnd(5,17),rnd(-.3,.3),0,7);g.fill()}})});
+S.fog.color.set('#bfe4f5');S.fog.near=38;S.fog.far=105;
+const WIND={value:0};function windy(o,amp){const m=new THREE.MeshBasicMaterial(Object.assign({side:THREE.DoubleSide,alphaTest:.5},o));m.onBeforeCompile=sh=>{sh.uniforms.wt=WIND;sh.vertexShader='uniform float wt;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+transformed.x+=sin(wt*1.7+instanceMatrix[3].x*.6+instanceMatrix[3].z*.4)*${amp.toFixed(3)}*uv.y;`)};return m}
+const leafTex=canvasTex(128,128,g=>{for(let i=0;i<70;i++){const a=rnd(0,6.3),d=Math.sqrt(rnd())*48,x=64+Math.cos(a)*d,y=64+Math.sin(a)*d,v=Math.round(215+rnd(-35,40)-(y-64)*.5);g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();g.ellipse(x,y,14,8,rnd(-1,1),0,7);g.fill()}});
+const daisyTex=canvasTex(128,128,g=>{g.translate(64,64);for(let i=0;i<14;i++){g.rotate(6.2832/14);g.fillStyle=i%2?'#ffffff':'#eef0f6';g.beginPath();g.ellipse(34,0,28,10,0,0,7);g.fill()}g.fillStyle='#f5b21e';g.beginPath();g.arc(0,0,19,0,7);g.fill();g.fillStyle='#ffd75a';g.beginPath();g.arc(-4,-5,8,0,7);g.fill()});
+const grassGeo=new THREE.BufferGeometry();{const v=[],u=[];for(let i=0;i<5;i++){const x=(i-2)*.09,z=(i*37%5-2)*.05,h=.34+(i%3)*.09,dx=(i-2)*.07;v.push(x-.035,0,z,x+.035,0,z,x+dx,h,z);u.push(0,0,1,0,.5,1)}grassGeo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));grassGeo.setAttribute('uv',new THREE.Float32BufferAttribute(u,2))}
+const quad=new THREE.PlaneGeometry(1,1),gm=windy({alphaTest:0},.16),dm=windy({map:daisyTex},.07),lm=windy({map:leafTex},.09);
+const zones=[],D_=new THREE.Object3D(),C_=new THREE.Color();
+function many(geo,m,list,k){const im=new THREE.InstancedMesh(geo,m,list.length);list.forEach(([x,y,z,sx,sy,rx,ry,rz,col],i)=>{D_.position.set(x,y,z);D_.rotation.set(rx,ry,rz);D_.scale.set(sx,sy,sx);D_.updateMatrix();im.setMatrixAt(i,D_.matrix);im.setColorAt(i,C_.set(col).convertSRGBToLinear())});im.frustumCulled=false;S.add(im);(zones[k]||(zones[k]=[])).push(im)}
+const jalan=z=>Math.sin(z*.09)*2.4;
+function meadow(k,z){const rumput=[],bunga=[];for(let i=0;i<4200;i++){const x=rnd(-30,30),pz=z+rnd(-28,28),d=Math.abs(x-jalan(pz));if(d<2.1)continue;rumput.push([x,0,pz,1,rnd(.7,1.25),0,rnd(-.5,.5),0,['#5fbd63','#76cc6c','#4fa958','#8bd674'][i%4]])}
+for(let n=0;n<34;n++){const cz=z+rnd(-26,26),side=n%2?1:-1,cx=jalan(cz)+side*rnd(4,n<22?11:24);for(let i=0;i<34;i++){const x=cx+rnd(-2.4,2.4),pz=cz+rnd(-1.8,1.8);if(Math.abs(x-jalan(pz))<2.4)continue;const q=rnd(.32,.5);bunga.push([x,rnd(.25,.45),pz,q,q,-.9+rnd(-.25,.25),rnd(-.3,.3),rnd(-.4,.4),'#ffffff'])}}
+many(grassGeo,gm,rumput,k);many(quad,dm,bunga,k);
+const v=[],idx=[];for(let i=0;i<=80;i++){const pz=z-28+i*.7,w=1.7+Math.sin(i*.9)*.12;v.push(jalan(pz)-w,.02,pz,jalan(pz)+w,.02,pz);if(i<80){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();const road=new THREE.Mesh(g,mat('#e6bd85'));road.receiveShadow=true;S.add(road);
+for(let i=0;i<150;i++){const pz=z+rnd(-28,28);mk(ball,i%2?'#d2a46d':'#f0d0a0',jalan(pz)+rnd(-1.4,1.4),.025,pz,rnd(.05,.14),.012,rnd(.03,.08)).castShadow=false}}
+let LEAVES=[];
+function forest(k,z){LEAVES=[];for(let i=0;i<9;i++){const pz=z-24+i*6+rnd(-1,1),kind=(i*3+k)%7;tree(-29+rnd(-2,2),pz,rnd(1.1,1.4),kind);tree(29+rnd(-2,2),pz+3,rnd(1.1,1.4),kind+2)}
+[[-12,-24],[12,-21],[-11,2],[13,-2],[-25,20],[26,18],[-8,-19],[9,-25]].forEach(([x,o],i)=>tree(x,z+o,rnd(.95,1.2),i+k));many(quad,lm,LEAVES,k)}
+function tree(x,z,s,kind){const birch=kind%5==3,pal=kind%3==1?['#f3a9c6','#e58db4','#ffc4da']:['#3f9a4c','#5cb455','#82c95e'],bark=birch?'#efeee6':'#94603f';
+const t=mk(cyl,bark,x,1.7*s,z,.34*s,3.4*s,.34*s);t.rotation.z=rnd(-.07,.07);if(birch)for(let i=0;i<5;i++)mk(cube,'#3b3b3b',x+rnd(-.1,.1),rnd(.5,2.8)*s,z+.31*s,.28*s,.07,.05);else{[-1,1].forEach(q=>{mk(cyl,bark,x+q*.55*s,3*s,z,.17*s,1.7*s,.17*s).rotation.z=-q*.65;mk(cone,bark,x+q*.3*s,.3*s,z+.1,.3*s,.7*s,.3*s)})}
+mk(ball,pal[0],x,4.3*s,z-.3,1.5*s,1.15*s,1.3*s).castShadow=true;
+for(let i=0;i<110;i++){const a=rnd(0,6.283),h=rnd(-1,1),q=Math.sqrt(1-h*h),u=rnd(.8,1.05),w=rnd(.9,1.4)*s;LEAVES.push([x+Math.cos(a)*q*2.3*s*u,(4.4+h*1.55*u)*s,z+Math.sin(a)*q*1.9*s*u,w,w,rnd(-.5,.2),rnd(-.6,.6),rnd(-.7,.7),pal[h>.35?2:h>-.3?1:0]])}}
+function house(x,z,c){mk(cube,'#fff3e0',x,1.3,z,3.6,2.6,3);mk(cone,c,x,3.5,z,3.1,1.8,2.7).rotation.y=Math.PI/4;mk(cube,'#8d6e63',x,.8,z+1.51,.8,1.6,.05);[-1.1,1.1].forEach(a=>mk(cube,'#90caf9',x+a,1.6,z+1.51,.7,.7,.05))}
+function person(c,hair){const g=new THREE.Group();S.add(g);const m=(q,c,x,y,z,a,b,d,par=g)=>mk(q,c,x,y,z,a,b,d,par);const limb=(x,y,len,r,col,end)=>{const j=new THREE.Group();j.position.set(x,y,0);g.add(j);m(cyl,col,0,-len/2,0,r,len,r,j);m(ball,col,0,0,0,r,r,r,j);m(ball,end,0,-len,.04,r*1.2,r,r*1.4,j);return j};
+const legs=[-.18,.18].map(x=>limb(x,.75,.6,.15,'#56688f','#5d4037'));m(cyl,c,0,1.08,0,.36,.75,.3);m(ball,c,0,1.43,0,.3,.2,.26);const arms=[-.4,.4].map(x=>limb(x,1.38,.55,.1,c,'#f3c6a2'));
+m(ball,'#f3c6a2',0,2,0,.55,.52,.52);m(ball,hair,0,2.17,-.08,.6,.48,.58);m(ball,hair,0,2.36,.22,.45,.2,.34);[-.19,.19].forEach(x=>{m(ball,'#ffffff',x,1.98,.46,.11,.13,.06);m(ball,'#33415c',x,1.97,.51,.065,.085,.035);m(ball,'#ffffff',x+.025,2.01,.545,.022,.022,.01);m(ball,'#f4a6a0',x*1.7,1.82,.43,.08,.045,.03)});m(ball,'#b5645c',0,1.76,.49,.07,.02,.02);return{g,legs,arms}}
+function sprite(w){const c=document.createElement('canvas');c.width=256;c.height=300;const g=c.getContext('2d'),R_=40;g.fillStyle='#fffdf8';g.beginPath();g.moveTo(R_,6);g.arcTo(250,6,250,294,R_);g.arcTo(250,294,6,294,R_);g.arcTo(6,294,6,6,R_);g.arcTo(6,6,250,6,R_);g.fill();g.lineWidth=8;g.strokeStyle='#ffd166';g.stroke();g.textAlign='center';g.textBaseline='middle';g.font='150px serif';g.fillText(w[3],128,125);g.fillStyle='#2f3a4a';g.font='800 36px Nunito,sans-serif';g.fillText(w[2],128,250,230);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));m.scale.set(2,2.34,1);return m}
+const orbs=[],gates=[],npcs=[];
+const leaf=['#8ccf8a','#f6b8c8','#9ed7b5','#f4cf7a','#a9d88a','#c3b7ea','#8fd0c4','#f3a98f'];
+Z.forEach((a,k)=>{const z=-k*D,g=new THREE.Color(a.g).lerp(new THREE.Color('#e9f5df'),.45).getStyle();
+mk(cube,g,0,-.5,z,66,1,D).castShadow=false;
+forest(k,z);meadow(k,z);
+house(-17,z-17,leaf[(k+7)%8]);house(17,z-17,leaf[(k+1)%8]);house(-22,z+8,leaf[(k+3)%8]);
+// kolam, air mancur, lampu, bangku, balon, bukit
+mk(cyl,'#e8dcc0',20,.1,z+8,6,.25,6);mk(cyl,'#7fd0ee',20,.16,z+8,5.2,.2,5.2);mk(cyl,'#ffffff',20,.8,z+8,.6,1.4,.6);mk(ball,'#bfeaff',20,1.7,z+8,.9,.5,.9);[0,1,2,3].forEach(i=>mk(ball,'#8fd18a',20+Math.cos(i*1.7)*3.4,.3,z+8+Math.sin(i*1.7)*3.4,.6,.08,.6));
+[-18,-6,6,18].forEach(a=>[-4,4].forEach(x=>{mk(cyl,'#5b6478',x,1.4,z+a,.09,2.8,.09);mk(ball,'#ffe6a3',x,2.9,z+a,.32,.32,.32)}));
+[-9,9].forEach(x=>{mk(cube,'#c98f65',x,.55,z+20,2.4,.18,.8);mk(cube,'#c98f65',x,1.05,z+19.65,2.4,.6,.14);[-1,1].forEach(a=>mk(cube,'#6d5a50',x+a,.25,z+20,.18,.5,.7))});
+[-1,1].forEach(a=>{const bx=a*25,bz=z-6+a*7;mk(ball,leaf[(k+a+9)%8],bx,9,bz,1.7,2,1.7);mk(cube,'#a1785c',bx,6.2,bz,.8,.6,.8);mk(ball,'#a9d8a0',a*44,-1,z,12,8+k%3*2,20)});
+
+const n=person(leaf[(k+5)%8],'#4e342e');n.g.position.set(4,0,z+9);n.k=k;npcs.push(n);
+a.w.forEach((w,i)=>{if(got.includes(w[0]))return;const x=(i%5-2)*9,oz=z+15-Math.floor(i/5)*13,m=sprite(w);m.position.set(x,1.8,oz);S.add(m);mk(cyl,'#ffd166',x,.08,oz,.9,.12,.9);orbs.push({m,w,k})});
+if(k<7){const gz=z-D/2,p=[-2.4,2.4].map(x=>mk(cyl,'#e07a5f',x,1.9,gz,.35,3.8,.35));mk(cube,'#e07a5f',0,3.9,gz,6,.45,.6);gates.push(mk(cube,'#8d6e63',0,1.6,gz,4.4,3.2,.2));[-18,18].forEach(x=>mk(cube,'#fff3e0',x,.6,gz,30.2,1.2,.5))}});
+const hero=person('#ff8a65','#3f6fa8');hero.g.position.z=22;
+const found=k=>Z[k].w.filter(w=>got.includes(w[0])).length,opened=()=>{let k=0;while(k<7&&found(k)==Z[k].w.length)k++;return k};
+function quiz(o){const w=o.w;card(`<div style="font-size:84px">${w[3]}</div><b>${w[2]}</b><p>Apa bahasa Arabnya?</p>`,[...mix([w,...mix(Z[o.k].w.filter(x=>x!==w)).slice(0,2)]).map(c=>[`<span class="ar">${c[0]}</span>`,()=>{if(c!==w){bad();return}good();say(w[0]);got.push(w[0]);save();S.remove(o.m);orbs.splice(orbs.indexOf(o),1);card(`<div style="font-size:72px">${w[3]}</div><div class="ar">${w[0]}</div><p>${w[1]} = ${w[2]}</p>`,[['Lanjut',close]])}]),['Nanti',()=>{hero.g.position.z+=1.8;close()}]])}
+const TALKS=`السَّلَامُ عَلَيْكُمْ|Assalamu alaikum|وَعَلَيْكُمُ السَّلَامُ;كَيْفَ حَالُكَ؟|Apa kabar?|بِخَيْرٍ، وَالحَمْدُ لِلّٰهِ;مَا اسْمُكَ؟|Siapa namamu?|اِسْمِي أَحْمَدُ
+صَبَاحُ الخَيْرِ|Selamat pagi|صَبَاحُ النُّورِ;هَلْ تُحِبُّ الحَدِيقَةَ؟|Apakah kamu suka taman?|نَعَمْ، أُحِبُّهَا;مَا لَوْنُ الزَّهْرَةِ؟|Apa warna bunga itu?|لَوْنُهَا أَحْمَرُ
+أَيْنَ تَذْهَبُ؟|Mau pergi ke mana?|أَذْهَبُ إِلَى المَدْرَسَةِ;مَاذَا تَدْرُسُ؟|Apa yang kamu pelajari?|أَدْرُسُ اللُّغَةَ العَرَبِيَّةَ;هَلْ مَعَكَ قَلَمٌ؟|Apakah kamu membawa pena?|نَعَمْ، تَفَضَّلْ
+بِكَمْ هٰذَا؟|Berapa harga ini?|بِعَشَرَةِ رِيَالَاتٍ;مَاذَا تُرِيدُ؟|Kamu mau apa?|أُرِيدُ تُفَّاحًا;تَفَضَّلْ|Silakan|شُكْرًا جَزِيلًا
+هَلْ أَنْتَ جَائِعٌ؟|Apakah kamu lapar?|نَعَمْ، أَنَا جَائِعٌ;مَاذَا تَشْرَبُ؟|Kamu minum apa?|أَشْرَبُ المَاءَ;كَيْفَ الطَّعَامُ؟|Bagaimana makanannya?|لَذِيذٌ جِدًّا
+كَيْفَ الجَوُّ اليَوْمَ؟|Bagaimana cuaca hari ini?|الجَوُّ جَمِيلٌ;مَا هٰذَا الحَيَوَانُ؟|Hewan apa ini?|هٰذَا قِطٌّ;هَلْ تَخَافُ؟|Apakah kamu takut?|لَا، لَا أَخَافُ
+مِنْ أَيْنَ أَنْتَ؟|Dari mana asalmu?|أَنَا مِنْ إِنْدُونِيسِيَا;أَيْنَ تَسْكُنُ؟|Di mana kamu tinggal?|أَسْكُنُ فِي جَاكَرْتَا;كَمْ عُمْرُكَ؟|Berapa umurmu?|عُمْرِي عِشْرُونَ سَنَةً
+مَتَى تَنَامُ؟|Kapan kamu tidur?|أَنَامُ فِي اللَّيْلِ;شُكْرًا عَلَى زِيَارَتِكَ|Terima kasih atas kunjunganmu|عَفْوًا;مَعَ السَّلَامَةِ|Selamat tinggal|إِلَى اللِّقَاءِ`.split('\n').map(l=>l.split(';').map(x=>x.split('|'))),ALL=TALKS.flat();
+function talk(k,i=0){const t=TALKS[k][i];card(`<small>Gerbang ${k+1} · ${i+1}/3</small><div class="ar">${t[0]}</div><p>${t[1]}</p><small id="tunggu">🔊 Sedang berbicara...</small>`,[...mix([t,...mix(ALL.filter(x=>x[2]!==t[2])).slice(0,2)]).map(o=>[`<span class="ar">${o[2]}</span>`,()=>{if(o!==t){bad();return}good();kunci(true,'🗣️ Jawabanmu...');say(t[2],()=>{if($('card').contains(q)&&$('veil').style.display!='none')i<2?talk(k,i+1):close()})}]),['Tutup',close]]);
+const q=$('tunggu'),kunci=(on,teks)=>{if(!$('card').contains(q))return;[...$('card').querySelectorAll('button')].slice(0,-1).forEach(b=>b.disabled=on);q.textContent=teks};
+kunci(true,'🔊 Sedang berbicara...');say(t[0],()=>kunci(false,'✋ Sekarang giliranmu'))}
+function book(p=0){const L=Z.flatMap(a=>a.w).filter(w=>got.includes(w[0])),n=Math.max(1,Math.ceil(L.length/5));card(`<b>Kamus · ${L.length} kata</b>`+(L.length?'':'<p>Sentuh kartu bergambar untuk mengumpulkan kata.</p>'),[...L.slice(p*5,p*5+5).map(w=>[`<span class="ar">${w[0]}</span><br>${w[3]} ${w[2]} 🔊`,()=>say(w[0])]),...(n>1?[['Halaman berikut',()=>book((p+1)%n)]]:[]),['Tutup',close]])}
+$('book').onpointerdown=()=>{if(!busy)book()};
+// aksi
+const pets=[],cats=[];
+function animal(c,kind){const g=new THREE.Group();S.add(g);const b=(col,x,y,z,a,d,e)=>mk(ball,col,x,y,z,a,d,e,g),putih='#fdfaf4',panda=kind=='panda',head=panda?'#fdfaf4':c;
+b(c,0,.5,0,.42,.38,.5);b(head,0,1,.32,.38,.34,.34);[-1,1].forEach(q=>{b('#263043',q*.15,1.05,.63,.055,.07,.04);b('#ffffff',q*.135,1.075,.665,.018,.018,.01);b('#f6a5a0',q*.25,.93,.6,.065,.035,.03);b(panda?'#333a47':c,q*.2,.15,.2,.13,.16,.17);b(panda?'#333a47':c,q*.2,.15,-.25,.13,.16,.17);
+if(kind=='kelinci')b(c,q*.16,1.5,.25,.09,.35,.07);if(kind=='kucing'||kind=='rubah'){const e=mk(cone,c,q*.22,1.34,.3,.13,.26,.09,g);e.rotation.z=-q*.25}if(panda){b('#333a47',q*.27,1.31,.28,.13,.13,.09);b('#333a47',q*.15,1.05,.6,.11,.13,.05);b('#ffffff',q*.14,1.08,.66,.03,.03,.02)}if(kind=='koala')b(c,q*.4,1.22,.25,.2,.2,.1);if(kind=='katak'){b(c,q*.18,1.32,.42,.14,.14,.12);b('#263043',q*.18,1.34,.54,.05,.05,.03)}if(kind=='domba')b('#6d5a50',q*.38,1.02,.3,.14,.07,.08);if(kind=='bebek'||kind=='pinguin')b(c,q*.42,.55,0,.09,.22,.28)});
+if(kind=='bebek'||kind=='pinguin'){b('#ffa63d',0,.92,.68,.14,.06,.13);if(kind=='pinguin')b(putih,0,.5,.22,.3,.32,.3)}else b('#8a5a52',0,.95,.66,.05,.035,.03);
+if(kind=='domba')for(let i=0;i<9;i++)b(c,Math.cos(i*2.4)*.3,.55+(i%3)*.13,Math.sin(i*2.4)*.35,.22,.2,.22);
+if(kind=='kucing'||kind=='rubah'){const t=b(c,0,.85,-.55,.08,.4,.08);t.rotation.x=-.6}else b(c,0,.6,-.5,.12,.12,.12);return g}
+[['kelinci','#f4efe8'],['bebek','#ffd84d'],['domba','#fffdf6'],['panda','#fdfaf4'],['koala','#aab4bf'],['rubah','#f29a54'],['katak','#86cf6b'],['pinguin','#46536b']].forEach(([kind,c],k)=>{for(let i=0;i<3;i++)pets.push({g:animal(c,kind),x:-13+i*2.2,z:-k*D+8-i*2.5,i:i+k})});
+Z.forEach((a,k)=>cats.push({g:[animal('#f59a3c','kucing'),animal('#fffaf3','kucing')],z:-k*D+7,k,m:0}));
+let near=null,seat=null,sit=false,air=0,vy=0,fast=false,ride='',step=0;
+$('act').onpointerdown=()=>{if(sit){sit=false;hero.g.position.z+=1;return}if(seat&&!ride){sit=true;air=vy=0;hero.g.position.set(seat.x,0,seat.z);hero.g.rotation.y=0;note(392,.8,.06)}else if(near)talk(near.k)};
+$('jump').onpointerdown=()=>{if(!busy&&!sit&&air==0){vy=7.5;note(330,.18,.07);note(494,.22,.06,.07)}};
+$('run').onpointerdown=()=>{fast=!fast;$('run').classList.toggle('on',fast)};
+const vehicle={};function wheel(g,z,rad,y){const w=new THREE.Mesh(new THREE.TorusGeometry(rad,rad*.18,10,28),mat('#37474f'));w.rotation.y=Math.PI/2;w.position.set(0,y,z);w.castShadow=true;g.add(w)}
+{const b=new THREE.Group();wheel(b,.75,.42,.07);wheel(b,-.75,.42,.07);mk(cube,'#e86a5c',0,.3,0,.1,.1,1.4,b);mk(cube,'#e86a5c',0,.45,-.3,.1,.6,.1,b);mk(cube,'#37474f',0,.75,-.3,.25,.1,.4,b);mk(cube,'#e86a5c',0,.55,.65,.1,.9,.1,b);mk(cube,'#37474f',0,1,.65,.8,.08,.08,b);vehicle.sepeda=b;
+const k=new THREE.Group();mk(cube,'#7e6bd6',0,-.04,0,.62,.08,1.6,k);[-.55,.55].forEach(z=>[-.25,.25].forEach(x=>mk(ball,'#ffd166',x,-.13,z,.09,.09,.09,k)));vehicle.skate=k}
+const LIFT={'':0,sepeda:.35,skate:.2};
+function bag(){card('<b>🎒 Tas</b>',[['🚲 Sepeda','sepeda'],['🛹 Skateboard','skate'],['🚶 Jalan kaki','']].map(([t,v])=>[t+(ride==v?' ✓':''),()=>{Object.values(vehicle).forEach(o=>hero.g.remove(o));ride=v;sit=false;if(v){hero.g.add(vehicle[v]);if(v=='sepeda'){note(1568,.5,.07);note(2093,.6,.05,.12)}}close()}]).concat([['Tutup',close]]))}
+$('bag').onpointerdown=()=>{if(!busy)bag()};
+$('full').onpointerup=()=>{const d=document.documentElement,on=document.fullscreenElement;if(!d.requestFullscreen){card('<p>Browser ini tidak mendukung layar penuh. Pakai menu Chrome: Tambahkan ke layar utama.</p>',[['Tutup',close]]);return}(on?document.exitFullscreen():d.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation.lock('landscape'))).catch(()=>{})};
+addEventListener('contextmenu',e=>e.preventDefault());
+// merpati
+const birds=[];Z.forEach((a,k)=>{for(let i=0;i<12;i++){const g=new THREE.Group(),x=(i%2?5:-6)+(i*37%40)/12-1.5,z=-k*D+12+(i*53%50)/10;g.position.set(x,0,z);g.rotation.y=i*2.1;S.add(g);
+mk(ball,'#a9b4c6',0,.3,0,.22,.2,.34,g);const h=new THREE.Group();h.position.set(0,.45,.24);g.add(h);mk(ball,i%3?'#8e9ab0':'#f1f3f8',0,.05,.03,.13,.13,.13,h);mk(ball,'#f4a259',0,.04,.17,.04,.035,.08,h);const w=[-1,1].map(q=>{const j=new THREE.Group();j.position.set(q*.17,.36,0);g.add(j);mk(ball,'#7f8ba3',q*.16,0,-.03,.2,.035,.22,j);return j});
+for(let c=0;c<2;c++)mk(ball,'#e2b95c',x+Math.cos(i+c)*.5,.04,z+Math.sin(i*2+c)*.5,.05,.03,.05);birds.push({g,h,w,i,x,z,fly:0,v:null})}});
+// kontrol
+let jx=0,jy=0,id=null,keys={};const J=$('joy'),K=$('knob');
+const move=e=>{const r=J.getBoundingClientRect();let x=e.clientX-r.left-60,y=e.clientY-r.top-60,l=Math.hypot(x,y),m=Math.min(l,45)/(l||1);x*=m;y*=m;jx=x/45;jy=y/45;K.style.transform=`translate(${x}px,${y}px)`};
+J.onpointerdown=e=>{id=e.pointerId;J.setPointerCapture(id);move(e)};J.onpointermove=e=>{if(e.pointerId===id)move(e)};J.onpointerup=J.onpointercancel=()=>{id=null;jx=jy=0;K.style.transform=''};
+onkeydown=e=>keys[e.key]=1;onkeyup=e=>keys[e.key]=0;
+let last=0,walk=0;cam.position.set(0,5.2,33);
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;const p=hero.g.position,dx=jx+(keys.ArrowRight||0)-(keys.ArrowLeft||0),dz=jy+(keys.ArrowDown||0)-(keys.ArrowUp||0),m=Math.min(1,Math.hypot(dx,dz)),go=!busy&&m>.1;
+const free=(x,z)=>{const k=Math.max(0,Math.min(7,Math.round(-z/D))),c=-k*D,gate=Math.abs(z-(c-D/2))<.8||Math.abs(z-(c+D/2))<.8&&k>0;return !(gate&&Math.abs(x)>1.8)&&!(Math.abs(Math.abs(x)-17)<2.3&&Math.abs(z-c+17)<2||Math.abs(x+22)<2.3&&Math.abs(z-c-8)<2)};
+const speed=ride=='sepeda'?(fast?19:13):ride=='skate'?(fast?17:11):fast?12:7;if(go&&!sit){const nx=Math.max(-27,Math.min(27,p.x+dx*speed*dt)),nz=Math.max(-opened()*D-26.5,Math.min(26,p.z+dz*speed*dt));if(free(nx,p.z))p.x=nx;if(free(p.x,nz))p.z=nz;const h=Math.atan2(dx,dz),d=Math.atan2(Math.sin(h-hero.g.rotation.y),Math.cos(h-hero.g.rotation.y));hero.g.rotation.y+=d*Math.min(1,dt*12);walk+=dt*11*m}
+if(air>0||vy>0){vy-=20*dt;air=Math.max(0,air+vy*dt);if(!air){vy=0;hiss(.15,.12,260)}}
+const sw=go?Math.sin(walk)*.7:0;hero.legs.forEach((l,i)=>l.rotation.x=i?-sw:sw);hero.arms.forEach((a,i)=>a.rotation.x=i?sw:-sw);p.y=sit?.04:air+LIFT[ride]+(go&&!ride?Math.abs(Math.cos(walk))*.08:0);
+if(sit)hero.legs.forEach(l=>l.rotation.x=-1.55),hero.arms.forEach(a=>a.rotation.x=-.3);
+if(ride=='sepeda'){hero.legs.forEach((l,i)=>l.rotation.x=-.8+(go?Math.sin(walk*.7+i*Math.PI)*.45:0));hero.arms.forEach(a=>a.rotation.x=-1)}
+if(ride=='skate')hero.legs.forEach((l,i)=>l.rotation.x=i?.25:-.25),hero.arms.forEach((a,i)=>a.rotation.x=i?.5:-.5);
+if(go&&!ride&&!air&&(step-=dt)<0){step=fast?.24:.34;hiss(.09,.06,500)}
+if(go&&ride&&!air&&(step-=dt)<0){step=.18;hiss(.22,.035,ride=='skate'?320:700)}
+if(water){const c=-Math.round(-p.z/D)*D;water.g.gain.value=Math.max(0,1-Math.hypot(p.x-20,p.z-c-8)/18)*.07}
+pets.forEach(a=>{const u=t/2600+a.i*2,q=a.g.position;q.set(a.x+Math.sin(u)*1.6,Math.abs(Math.sin(t/170+a.i))*(Math.sin(u*2)>0?.22:0),a.z+Math.cos(u*.7));a.g.rotation.y=Math.atan2(Math.cos(u)*1.6,-Math.sin(u*.7)*.7)});
+cats.forEach(c=>{c.g.forEach((g,i)=>{const u=t/650-i*.8+c.k;g.position.set(Math.cos(u)*6.5,Math.abs(Math.sin(t/90+i))*.2,c.z+Math.sin(u)*3);g.rotation.y=Math.atan2(-Math.sin(u)*6.5,Math.cos(u)*3)});const d=Math.hypot(p.x,p.z-c.z);if((c.m-=dt)<0&&d<16&&!busy){c.m=1.5+Math.random()*2.5;meow(Math.random()<.5?430:620,.09*(1-d/18))}});
+birds.forEach(b=>{const q=b.g.position;if(!b.fly){b.h.position.y=.45-Math.max(0,Math.sin(t/160+b.i*2))*.22;b.w.forEach(w=>w.rotation.z=0);
+if(b.i%3&&!busy&&Math.hypot(q.x-p.x,q.z-p.z)<(go?4:2.5)){const a=Math.atan2(q.x-p.x,q.z-p.z)+(Math.random()-.5);b.v=[Math.sin(a)*(3+Math.random()*3),3+Math.random()*2,Math.cos(a)*(3+Math.random()*3)];b.fly=9;b.g.rotation.y=a;if(b.i%2)flap()}}
+else{b.fly-=dt;if(b.fly<=0){b.fly=0;q.set(b.x,0,b.z)}else{q.x+=b.v[0]*dt;q.y+=b.v[1]*dt;q.z+=b.v[2]*dt;b.w.forEach((w,i)=>w.rotation.z=(i?1:-1)*Math.sin(t/45+b.i)*1.1)}}});
+orbs.forEach(o=>{o.m.position.y=1.8+Math.sin(t/400+o.m.position.x)*.18;if(!busy&&Math.hypot(o.m.position.x-p.x,o.m.position.z-p.z)<1)quiz(o)});
+near=npcs.find(n=>Math.hypot(n.g.position.x-p.x,n.g.position.z-p.z)<2.6);npcs.forEach(n=>{n.arms[1].rotation.z=2.4+Math.sin(t/220)*.25;n.g.rotation.y=Math.atan2(p.x-n.g.position.x,p.z-n.g.position.z)});
+const base=-Math.round(-p.z/D)*D;seat=[-9,9].map(x=>({x,z:base+20})).find(b=>Math.hypot(b.x-p.x,b.z-p.z)<2.2);
+const a=$('act');a.style.display=(sit||near||seat&&!ride)&&!busy?'block':'none';a.textContent=sit?'🧍 Berdiri':seat&&!ride?'🪑 Duduk':'💬 Bicara';
+WIND.value=t/1000;zones.forEach((l,i)=>{const on=Math.abs(-i*D-p.z)<D*1.45;l.forEach(m=>m.visible=on)});crowns.forEach((c,i)=>c.rotation.z=Math.sin(t/900+i)*.035);gates.forEach((g,i)=>g.position.y=Math.min(6,g.position.y+(i<opened()?dt*3:0)));
+const k=Math.max(0,Math.min(7,Math.round(-p.z/D)));$('top').textContent=`🌿 ${Z[k].n} · ${found(k)}/${Z[k].w.length}`;
+cam.position.lerp(new THREE.Vector3(p.x*.9,5.2,p.z+11),Math.min(1,dt*4));cam.lookAt(cam.position.x,1.9,cam.position.z-11);sun.position.set(p.x+8,16,p.z+9);sun.target.position.copy(p);R.render(S,cam)}
+requestAnimationFrame(loop);
+card('<div class="ar">أَهْلًا وَسَهْلًا</div><p>Sentuh kartu bergambar, pilih bahasa Arabnya, lalu gerbang akan terbuka. Sapa warga untuk berlatih bicara.</p>',[['Mulai bermain',()=>{AC=new AudioContext();ambience();music();say('أَهْلًا وَسَهْلًا');close()}]]);
+</script>
